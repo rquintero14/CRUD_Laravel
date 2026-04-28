@@ -1,58 +1,70 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CRUD-Asignacion4
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación Laravel básica para administrar productos con operaciones CRUD (Crear, Leer, Actualizar, Eliminar).
 
-## About Laravel
+## Funcionalidad
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Registro de usuarios y autenticación básica.
+- Gestión de productos mediante rutas de recurso `products`.
+- Listado paginado de productos.
+- Formularios para crear y editar productos.
+- Validación de datos en el servidor usando `ProductRequest`.
+- Almacenamiento de `description`, `price` y `stock` de cada producto.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Estructura principal
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- `app/Models/Product.php` — modelo Eloquent para productos.
+- `app/Http/Controllers/ProductController.php` — controlador de recurso con métodos `index`, `create`, `store`, `show`, `edit`, `update` y `destroy`.
+- `app/Http/Requests/ProductRequest.php` — validación de formularios de producto.
+- `database/migrations/2026_04_27_163842_create_products_table.php` — migración de la tabla `products`.
+- `resources/views/product/` — vistas Blade para CRUD de productos.
+- `routes/web.php` — define la ruta raíz y el recurso `products`.
 
-## Learning Laravel
+## Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3
+- Composer
+- Servidor web compatible con Laravel (por ejemplo, Apache en WAMP)
+- Base de datos configurada en `.env`
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalación
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Uso
 
-## Contributing
+1. Inicia el servidor local:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan serve
+```
 
-## Code of Conduct
+2. Abre la aplicación en el navegador:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```text
+http://127.0.0.1:8000
+```
 
-## Security Vulnerabilities
+3. Regístrate o inicia sesión.
+4. Accede a la sección de productos para crear, ver, editar o eliminar productos.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Rutas principales
 
-## License
+- `GET /products` — lista de productos.
+- `GET /products/create` — formulario de creación.
+- `POST /products` — guardar producto nuevo.
+- `GET /products/{product}` — ver detalle.
+- `GET /products/{product}/edit` — formulario de edición.
+- `PUT/PATCH /products/{product}` — actualizar producto.
+- `DELETE /products/{product}` — eliminar producto.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Notas
+
+- El modelo `Product` permite asignación masiva de `description`, `price` y `stock`.
+- La migración define `price` como `decimal(8,2)` y `stock` como entero.
+- El proyecto está pensado como una plantilla de CRUD sencilla con autenticación.
